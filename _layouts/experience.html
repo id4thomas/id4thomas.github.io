@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<h1>{{ page.title }}</h1>
+{% for company in page.companies %}
+<section>
+  <div class="row company">
+    <h2>{{ company.name }}</h2>
+    <p class="period">{{ company.period }}</p>
+  </div>
+  {% if company.role %}<p class="role">{{ company.role }}</p>{% endif %}
+  {% for group in company.groups %}
+  <h3 class="group">{% if group.url %}<a href="{{ group.url }}">{{ group.name }}</a>{% else %}{{ group.name }}{% endif %}</h3>
+  <ul class="entries">
+    {% for project in group.projects %}
+    <li>
+      <div class="row">
+        <h4>{{ project.name }}</h4>
+        <p class="period">{{ project.period }}</p>
+      </div>
+      <p>{{ project.description }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+{% endfor %}
+{{ content }}

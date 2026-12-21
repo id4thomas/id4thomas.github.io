@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<h1>{{ page.title }}</h1>
+{% for section in page.sections %}
+<section>
+  <h2>{{ section.name }}</h2>
+  <ul class="entries">
+    {% for paper in section.papers %}
+    <li>
+      <p class="venue">{{ paper.venue }}</p>
+      <h3>{% if paper.links[0] %}<a href="{{ paper.links[0].url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
+      <p class="muted">{{ paper.authors | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      {% if paper.note %}<p class="muted">{{ paper.note }}</p>{% endif %}
+      {% if paper.links[0] %}<p class="links">
+        {% for link in paper.links %}<a href="{{ link.url }}">{{ link.label }}</a>
+        {% endfor %}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{{ content }}

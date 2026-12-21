@@ -1,0 +1,50 @@
+---
+layout: default
+---
+<section class="profile">
+  <img src="{{ page.photo | relative_url }}" alt="{{ page.full_name }}" width="120" height="160">
+  <div>
+    <h1>{{ page.full_name }}</h1>
+    <p class="role">{{ page.role }}</p>
+    <p class="links">
+      {% for link in page.links %}<a href="{{ link.url }}">{{ link.label }}</a>
+      {% endfor %}
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>Timeline</h2>
+  <ol class="timeline">
+    {% for item in page.timeline %}
+    <li>
+      <p class="period">{{ item.period }}</p>
+      <div>
+        <h3>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+        {% if item.subtitle %}<p>{{ item.subtitle }}</p>{% endif %}
+        {% for note in item.notes %}<p class="muted">{{ note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+        {% endfor %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section>
+  <h2>Skillset</h2>
+  <dl class="pairs">
+    {% for skill in page.skillset %}
+    <div><dt>{{ skill.name }}</dt><dd>{{ skill.description }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section>
+  <h2>Tech Stack</h2>
+  <dl class="pairs">
+    {% for stack in page.tech_stack %}
+    <div><dt>{{ stack.name }}</dt><dd>{{ stack.items | join: ", " }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+{{ content }}

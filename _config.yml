@@ -1,0 +1,15 @@
+title: 송영록 (Youngrok Song)
+description: NLP/ML Engineer 송영록의 홈페이지
+url: https://id4thomas.github.io
+lang: ko
+
+# front matter 문법 오류가 있으면 빈 페이지를 배포하는 대신 빌드를 실패시킨다
+strict_front_matter: true
+
+# 상단 탭 (순서대로 표시)
+nav:
+  - { title: Home, url: / }
+  - { title: Experience, url: /experience/ }
+  - { title: Publications, url: /publications/ }
+
+exclude: [README.md, AGENTS.md]
